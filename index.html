@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S w L w | شحن لايكات فري فاير</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070d0c;
+      --card: #0c1514;
+      --border: #17332d;
+      --neon: #26A5E4;
+      --gold: #f5b041;
+      --text: #e8f5f0;
+      --muted: #7f9e95;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(0, 230, 153, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 230, 153, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      padding-bottom: 50px;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Orbitron', 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--neon);
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: var(--neon);
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.35);
+      font-size: 0.9rem;
+    }
+
+    .buy-btn {
+      border: 1px solid var(--gold);
+      background: rgba(245, 176, 65, 0.08);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .buy-btn:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      font-size: 1.7rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 span {
+      color: var(--neon);
+    }
+
+    .status {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .auto-pill {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--neon);
+      background: rgba(0, 255, 255, 0.09);
+      border: 1px solid rgba(0, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', 'Cairo', sans-serif;
+      color: var(--neon);
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .packages {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .pkg {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 12px;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pkg:hover {
+      border-color: var(--neon);
+      transform: translateY(-2px);
+    }
+
+    .pkg.best {
+      border: 1.5px solid var(--neon);
+      box-shadow: 0 0 18px rgba(0, 255, 255, 0.14);
+    }
+
+    .pkg.full {
+      grid-column: span 2;
+    }
+
+    .badge-best {
+      position: absolute;
+      top: -10px;
+      left: 12px;
+      background: var(--gold);
+      color: #000;
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .pkg-tag {
+      display: inline-block;
+      background: rgba(0, 255, 255, 0.12);
+      color: var(--neon);
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .pkg-amount {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .pkg-price {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      color: var(--neon);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .pkg-daily {
+      font-size: 0.78rem;
+      color: var(--gold);
+      background: rgba(245, 176, 65, 0.08);
+      border: 1px solid rgba(245, 176, 65, 0.25);
+      border-radius: 6px;
+      padding: 5px 6px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .pkg-buy-action {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .pkg.active .pkg-buy-action {
+      display: block;
+    }
+
+    .pkg-buy-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      background: var(--neon);
+      color: #03140e;
+      font-weight: 900;
+      font-size: 0.85rem;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .pkg-buy-btn:hover {
+      opacity: 0.9;
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+
+    .contact-title {
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .c-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 1.5px solid #26A5E4;
+      color: #26A5E4;
+      background: rgba(38, 165, 228, 0.1);
+      transition: 0.2s;
+    }
+
+    .c-btn:hover {
+      background: #26A5E4;
+      color: #fff;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--neon);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      background: #060b0a;
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: 'Orbitron', 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      outline: none;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    input:focus {
+      border-color: var(--neon);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--neon);
+      color: #03140e;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.9;
+    }
+
+    #result {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      text-align: center;
+      display: none;
+    }
+
+    .success {
+      background: rgba(0, 255, 255, 0.12);
+      border: 1px solid var(--neon);
+      color: var(--neon);
+    }
+
+    .error {
+      background: rgba(255, 77, 77, 0.12);
+      border: 1px solid #ff4d4d;
+      color: #ff8080;
+    }
+
+    .demo-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <span>S w L w</span>
+      </div>
+      <a href="#contact" class="buy-btn">شراء كود</a>
+    </header>
+
+    <div class="hero">
+      <h1>شحن لايكات <span>فري فاير</span> عبر الأيدي</h1>
+      <div class="status">SECURE CONNECTION ESTABLISHED</div>
+      <div class="auto-pill">يرسل لايكات يومياً تلقائي</div>
+    </div>
+
+    <div class="section-title">⚡ AUTOLIKE PACKAGES</div>
+    <div class="packages">
+      <div class="pkg" onclick="toggleBuy(this)">
+        <div class="pkg-tag">AUTOLIKE</div>
+        <div class="pkg-amount">50,000</div>
+        <div class="pkg-price">$15</div>
+        <div class="pkg-daily">يرسل 1,000 يومياً تلقائي</div>
+        <div class="pkg-buy-action">
+          <a href="https://t.me/SwLw_Top" target="_blank" rel="noopener noreferrer" class="pkg-buy-btn" onclick="event.stopPropagation()">شرا</a>
+        </div>
+      </div>
+
+      <div class="pkg" onclick="toggleBuy(this)">
+        <div class="pkg-tag">AUTOLIKE</div>
+        <div class="pkg-amount">100,000</div>
+        <div class="pkg-price">$25</div>
+        <div class="pkg-daily">يرسل 2,000 يومياً تلقائي</div>
+        <div class="pkg-buy-action">
+          <a href="https://t.me/SwLw_Top" target="_blank" rel="noopener noreferrer" class="pkg-buy-btn" onclick="event.stopPropagation()">شرا</a>
+        </div>
+      </div>
+
+      <div class="pkg best" onclick="toggleBuy(this)">
+        <div class="badge-best">BEST</div>
+        <div class="pkg-tag">AUTOLIKE</div>
+        <div class="pkg-amount">150,000</div>
+        <div class="pkg-price">$35</div>
+        <div class="pkg-daily">يرسل 3,000 يومياً تلقائي</div>
+        <div class="pkg-buy-action">
+          <a href="https://t.me/SwLw_Top" target="_blank" rel="noopener noreferrer" class="pkg-buy-btn" onclick="event.stopPropagation()">شرا</a>
+        </div>
+      </div>
+
+      <div class="pkg" onclick="toggleBuy(this)">
+        <div class="pkg-tag">AUTOLIKE</div>
+        <div class="pkg-amount">200,000</div>
+        <div class="pkg-price">$45</div>
+        <div class="pkg-daily">يرسل 4,000 يومياً تلقائي</div>
+        <div class="pkg-buy-action">
+          <a href="https://t.me/SwLw_Top" target="_blank" rel="noopener noreferrer" class="pkg-buy-btn" onclick="event.stopPropagation()">شرا</a>
+        </div>
+      </div>
+
+      <div class="pkg full" onclick="toggleBuy(this)">
+        <div class="pkg-tag">AUTOLIKE</div>
+        <div class="pkg-amount">250,000</div>
+        <div class="pkg-price">$50</div>
+        <div class="pkg-daily">يرسل 5,000 يومياً تلقائي</div>
+        <div class="pkg-buy-action">
+          <a href="https://t.me/SwLw_Top" target="_blank" rel="noopener noreferrer" class="pkg-buy-btn" onclick="event.stopPropagation()">شرا</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="box" id="contact">
+      <div class="contact-title">🛒 للشراء وطلب كود تواصل عبر تليجرام</div>
+      <a href="https://t.me/SwLw_Top" target="_blank" rel="noopener noreferrer" class="c-btn">
+        <span>للتواصل مع المطور عبر التيليجرام @SwLw_Top </span>
+      </a>
+    </div>
+
+    <div class="section-title">🔑 ACCESS CODE / CHARGE</div>
+    <div class="box">
+      <label for="code">كود الشحن / ACCESS CODE</label>
+      <input type="text" id="code" placeholder="XXXX-XXXX" autocomplete="off" />
+
+      <label for="playerId">أيدي اللاعب / PLAYER ID</label>
+      <input type="text" id="playerId" placeholder="مثال: 2914715393" inputmode="numeric" />
+
+      <button type="button" class="submit-btn" onclick="chargeLikes()">تفعيل الشحن الآن</button>
+      <div id="result"></div>
+      <div class="demo-note">
+        يرسل لايكات يومياً تلقائي بعد التفعيل.<br>
+        أكواد تجريبية للاختبار: SWLW-50K | SWLW-100K | SWLW-150K
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const validCodes = {
+      "SWLW-50K": "50,000 لايك",
+      "SWLW-100K": "100,000 لايك",
+      "SWLW-150K": "150,000 لايك"
+    };
+
+    function toggleBuy(pkgElement) {
+      const wasActive = pkgElement.classList.contains("active");
+      document.querySelectorAll(".pkg.active").forEach(el => el.classList.remove("active"));
+      if (!wasActive) {
+        pkgElement.classList.add("active");
+      }
+    }
+
+    function chargeLikes() {
+      const code = document.getElementById("code").value.trim().toUpperCase();
+      const playerId = document.getElementById("playerId").value.trim();
+      const res = document.getElementById("result");
+
+      if (!code || !playerId) {
+        res.className = "error";
+        res.style.display = "block";
+        res.textContent = "يرجى إدخال كود الشحن وأيدي اللاعب أولاً.";
+        return;
+      }
+
+      if (validCodes[code]) {
+        res.className = "success";
+        res.style.display = "block";
+        res.textContent = `تم قبول الطلب (تجريبي): جاري شحن ${validCodes[code]} للأيدي ${playerId} (يرسل لايكات يومياً تلقائي).`;
+      } else {
+        res.className = "error";
+        res.style.display = "block";
+        res.textContent = "كود الشحن غير صحيح أو مستخدم مسبقاً.";
+      }
+    }
+  </script>
+
+</body>
+</html>
